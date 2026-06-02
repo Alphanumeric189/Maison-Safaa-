@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison Safaa – Café & Restaurant | Casablanca</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a1a1a;
+            --accent: #c9a962;
+            --accent-light: #e8d5a3;
+            --cream: #faf7f0;
+            --warm-white: #fffdf8;
+            --text: #2c2c2c;
+            --text-light: #6b6b6b;
+            --border: #e8e0d0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--warm-white);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            transition: all 0.4s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 253, 248, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 30px rgba(0,0,0,0.08);
+            padding: 0.8rem 2rem;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav.scrolled .nav-logo {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav.scrolled .nav-links a {
+            color: var(--text);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        nav.scrolled .mobile-menu-btn {
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(201, 169, 98, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(201, 169, 98, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a962' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(201, 169, 98, 0.15);
+            border: 1px solid rgba(201, 169, 98, 0.3);
+            color: var(--accent-light);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .rating-text {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.95rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201, 169, 98, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.5);
+            animation: bounce 2s infinite;
+            font-size: 1.5rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+
+        /* About */
+        .about {
+            background: var(--cream);
+            padding: 6rem 2rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .about-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .feature-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Menu */
+        .menu-section {
+            background: white;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-tab {
+            padding: 0.8rem 1.8rem;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            color: var(--text-light);
+        }
+
+        .menu-tab.active, .menu-tab:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--primary);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: var(--warm-white);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: var(--accent);
+        }
+
+        .menu-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .menu-card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        .menu-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item-name {
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .menu-item-price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .menu-item-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.2rem;
+        }
+
+        .special-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-left: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .weekend-special {
+            background: linear-gradient(135deg, var(--primary), #2d2d2d);
+            color: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            grid-column: 1 / -1;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .weekend-special::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201, 169, 98, 0.1) 0%, transparent 70%);
+        }
+
+        .weekend-special h3 {
+            color: var(--accent);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .weekend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+
+        .weekend-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(201, 169, 98, 0.2);
+        }
+
+        .weekend-item h4 {
+            color: var(--accent-light);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .weekend-item p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        .weekend-item .price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        .custom-order {
+            background: var(--cream);
+            border-radius: 20px;
+            padding: 2.5rem;
+            grid-column: 1 / -1;
+            text-align: center;
+            border: 2px solid var(--accent);
+        }
+
+        .custom-order h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .custom-order-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .custom-order-item {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .custom-order-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .custom-order-item .price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .custom-order-item .note {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        /* Gallery */
+        .gallery {
+            background: var(--primary);
+            color: white;
+            padding: 6rem 2rem;
+        }
+
+        .gallery .section-header h2 {
+            color: white;
+        }
+
+        .gallery .section-header p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 1;
+            cursor: pointer;
+        }
+
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item:nth-child(4) { grid-column: span 2; }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem 1rem 1rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay span {
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--cream);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-details h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            color: var(--primary);
+        }
+
+        .contact-details p, .contact-details a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .contact-details a:hover {
+            color: var(--accent);
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .hours-grid div {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .hours-grid div span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            height: 100%;
+            min-height: 400px;
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .map-container i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .map-container p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .map-btn:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .footer-social a:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            margin-top: 2rem;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            .gallery-item:nth-child(4) {
+                grid-column: span 1;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .about-image::after {
+                display: none;
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--primary);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .mobile-menu .close-btn {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="nav-logo">Maison <span style="color: var(--accent);">Safaa</span></a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-btn" onclick="toggleMenu()">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#about" onclick="toggleMenu()">About</a>
+        <a href="#menu" onclick="toggleMenu()">Menu</a>
+        <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+        <a href="#contact" onclick="toggleMenu()">Contact</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star"></i>
+                4.6 Rating — 37 Reviews
+            </div>
+            <h1>Maison <span>Safaa</span></h1>
+            <p class="hero-subtitle">Café & Restaurant — Authentic Moroccan Flavors in the Heart of Rabat - Temara</p>
+            <div class="hero-rating">
+                <span class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </span>
+                <span class="rating-text">4.6 out of 5 stars</span>
+            </div>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">
+                    <i class="fas fa-utensils"></i>
+                    View Menu
+                </a>
+                <a href="tel:+212765908775" class="btn btn-outline">
+                    <i class="fas fa-phone"></i>
+                    Call to Order
+                </a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="about-grid fade-in">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&h=600&fit=crop" alt="Cozy café interior with Moroccan tea service">
+            </div>
+            <div class="about-content">
+                <h2>A Warm Welcome Awaits</h2>
+                <p>Maison Safaa is a beloved café and restaurant nestled in the vibrant Oulad Mtaa neighborhood of Rabat - Temara. We blend traditional Moroccan hospitality with a modern café experience.</p>
+                <p>From our signature mint tea and freshly brewed coffees to our weekend couscous specials and custom-made bestila, every dish is prepared with love and authenticity.</p>
+                <div class="features">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-mug-hot"></i></div>
+                        <span class="feature-text">Premium Coffee</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                        <span class="feature-text">Fresh Juices</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-utensils"></i></div>
+                        <span class="feature-text">Moroccan Specialties</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                        <span class="feature-text">Opens 7 AM Daily</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section class="menu-section" id="menu">
+        <div class="section-header fade-in">
+            <h2>Our Menu</h2>
+            <div class="divider"></div>
+            <p>Authentic flavors, fresh ingredients, and Moroccan tradition in every bite</p>
+        </div>
+
+        <div class="menu-tabs fade-in">
+            <button class="menu-tab active" onclick="filterMenu('all')">All</button>
+            <button class="menu-tab" onclick="filterMenu('drinks')">Hot Drinks</button>
+            <button class="menu-tab" onclick="filterMenu('juices')">Fresh Juices</button>
+            <button class="menu-tab" onclick="filterMenu('specials')">Specials</button>
+        </div>
+
+        <div class="menu-grid fade-in" id="menuGrid">
+            <!-- Hot Drinks -->
+            <div class="menu-card" data-category="drinks">
+                <div class="menu-card-header">
+                    <div class="menu-card-icon"><i class="fas fa-coffee"></i></div>
+                    <h3>Hot Drinks</h3>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <span class="menu-item-name">Express</span>
+                    </div>
+                    <span class="menu-item-price">13 DH</span>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <span class="menu-item-name">Américain</span>
+                    </div>
+                    <span class="menu-item-price">13 DH</span>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <span class="menu-item-name">Café Latte</span>
+                    </div>
+                    <span class="menu-item-price">15 DH</span>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <span class="menu-item-name">Capuccino</span>
+                    </div>
+                    <span class="menu-item-price">17 DH</span>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <span class="menu-item-name">Ice Coffee</span>
+                    </div>
+                    <span class="menu-item-price">20 DH</span>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <span class="menu-item-name">Thé Mar</span>
+                        <div class="menu-item-desc">Traditional Moroccan mint tea</div>
+                    </div>
+                    <span class="menu-item-price">15 DH</span>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <span class="menu-item-name">Verveine / Lipton</span>
+                    </div>
+                    <span class="menu-item-price">15 DH</span>
+                </div>
+            </div>
+
+            <!-- Fresh Juices -->
+            <div class="menu-card" data-category="juices">
+                <div class="menu-card-header">
+                    <div class="menu-card-icon"><i class="fas fa-glass-whiskey"></i></div>
+                    <h3>Fresh Juices</h3>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <span class="menu-item-name">Jus d'Orange</span>
+                        <div class="menu-item-desc">Fresh squeezed orange juice</div>
+                    </div>
+                    <span class="menu-item-price">17 DH</span>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <span class="menu-item-name">Pomme, Banane</span>
+                        <div class="menu-item-desc">Apple & banana smoothie</div>
+                    </div>
+                    <span class="menu-item-price">20 DH</span>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <span class="menu-item-name">Avocat</span>
+                        <span class="special-badge">Popular</span>
+                        <div class="menu-item-desc">Creamy avocado juice + dried fruit</div>
+                    </div>
+                    <span class="menu-item-price">22 DH</span>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <span class="menu-item-name">Fraise</span>
+                        <div class="menu-item-desc">Fresh strawberry juice</div>
+                    </div>
+                    <span class="menu-item-price">20 DH</span>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <span class="menu-item-name">Mangue, Ananas</span>
+                        <div class="menu-item-desc">Tropical mango & pineapple</div>
+                    </div>
+                    <span class="menu-item-price">27 DH</span>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <span class="menu-item-name">Citron Gingembre</span>
+                        <div class="menu-item-desc">Lemon & ginger refresher</div>
+                    </div>
+                    <span class="menu-item-price">17 DH</span>
+                </div>
+            </div>
+
+            <!-- Soft Drinks -->
+            <div class="menu-card" data-category="drinks">
+                <div class="menu-card-header">
+                    <div class="menu-card-icon"><i class="fas fa-wine-bottle"></i></div>
+                    <h3>Soft Drinks</h3>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <span class="menu-item-name">Eau Minérale</span>
+                    </div>
+                    <span class="menu-item-price">5 DH</span>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <span class="menu-item-name">Soda</span>
+                    </div>
+                    <span class="menu-item-price">15 DH</span>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <span class="menu-item-name">Oulmàs</span>
+                    </div>
+                    <span class="menu-item-price">12 DH</span>
+                </div>
+            </div>
+
+            <!-- Weekend Specials -->
+            <div class="weekend-special" data-category="specials">
+                <h3><i class="fas fa-calendar-star"></i> Weekend Specials</h3>
+                <div class="weekend-grid">
+                    <div class="weekend-item">
+                        <h4>Couscous + Lben</h4>
+                        <p>Every Friday — Traditional Moroccan couscous served with buttermilk (lben)</p>
+                        <div class="price">Poulet: 40 DH | Viande: 50 DH</div>
+                    </div>
+                    <div class="weekend-item">
+                        <h4>Rfissa + Thé</h4>
+                        <p>Every Wednesday — Classic Moroccan rfissa with traditional tea</p>
+                        <div class="price">45 DH</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Orders -->
+            <div class="custom-order" data-category="specials">
+                <h3><i class="fas fa-chef-hat"></i> Special Command — Bestila</h3>
+                <p>Our famous Bestila, made to order for your special occasions. Perfect for gatherings of 8–10 people.</p>
+                <div class="custom-order-grid">
+                    <div class="custom-order-item">
+                        <h4>Bestila Poisson</h4>
+                        <div class="price">8–10 personnes</div>
+                        <div class="note">Order 48 hours in advance</div>
+                    </div>
+                    <div class="custom-order-item">
+                        <h4>Bestila Poulet</h4>
+                        <div class="price">8–10 personnes</div>
+                        <div class="note">Order 48 hours in advance</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery" id="gallery">
+        <div class="section-header fade-in">
+            <h2>Our Space</h2>
+            <div class="divider"></div>
+            <p>A glimpse into the warm atmosphere of Maison Safaa</p>
+        </div>
+        <div class="gallery-grid fade-in">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&h=600&fit=crop" alt="Café interior">
+                <div class="gallery-overlay"><span>Cozy Interior</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&h=400&fit=crop" alt="Coffee preparation">
+                <div class="gallery-overlay"><span>Fresh Coffee</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&h=400&fit=crop" alt="Moroccan tea">
+                <div class="gallery-overlay"><span>Moroccan Tea</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&h=300&fit=crop" alt="Pastry display">
+                <div class="gallery-overlay"><span>Fresh Pastries</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&h=400&fit=crop" alt="Food plating">
+                <div class="gallery-overlay"><span>Signature Dishes</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=400&h=400&fit=crop" alt="Café atmosphere">
+                <div class="gallery-overlay"><span>Warm Atmosphere</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="section-header fade-in">
+            <h2>Visit Us</h2>
+            <div class="divider"></div>
+            <p>We'd love to welcome you. Order ahead or stop by for a visit.</p>
+        </div>
+        <div class="contact-grid fade-in">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="contact-details">
+                        <h4>Address</h4>
+                        <p>Rabat - Temara - Oulad Mtaa, Morocco</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div class="contact-details">
+                        <h4>Phone</h4>
+                        <p>
+                            <a href="tel:+212765908775">07 65 90 87 75</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+                    <div class="contact-details">
+                        <h4>Instagram</h4>
+                        <p><a href="https://instagram.com/maisonsafaaofficiel" target="_blank">@maisonsafaaofficiel</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                    <div class="contact-details">
+                        <h4>Opening Hours</h4>
+                        <div class="hours-grid">
+                            <div><span>Mon–Sun:</span> 7:00 AM – Late</div>
+                        </div>
+                        <p style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--accent);">
+                            <i class="fas fa-info-circle"></i> Weekend specials: Fri & Wed
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <i class="fas fa-map-marked-alt"></i>
+                <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 0.5rem; color: var(--primary);">Find Us on the Map</h3>
+                <p>Résidence Les Séquoias<br>Rabat - Temara - Oulad Mtaa, Morocco</p>
+                <a href="https://maps.app.goo.gl/ayEZRkFpYufFBBLg6" target="_blank" class="map-btn">
+                    <i class="fas fa-directions"></i>
+                    Get Directions
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Maison <span>Safaa</span></div>
+            <p style="color: rgba(255,255,255,0.6); max-width: 500px; margin: 0 auto;">
+                Authentic Moroccan café & restaurant in the heart of Rabat - Temara. 
+                Serving tradition, one cup at a time.
+            </p>
+            <div class="footer-social">
+                <a href="https://instagram.com/maisonsafaaofficiel" target="_blank" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="tel:+212765908775" aria-label="Phone">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="https://maps.app.goo.gl/ayEZRkFpYufFBBLg6" target="_blank" aria-label="Location">
+                    <i class="fas fa-map-marker-alt"></i>
+                </a>
+            </div>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#menu">Menu</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Maison Safaa — Café & Restaurant. All rights reserved.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">Made with <i class="fas fa-heart" style="color: var(--accent);"></i> in Morocco</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Menu filter
+        function filterMenu(category) {
+            const tabs = document.querySelectorAll('.menu-tab');
+            const items = document.querySelectorAll('#menuGrid > div');
+
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category || item.dataset.category === 'specials') {
+                    item.style.display = 'block';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                    }, 50);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Add transition styles for menu items
+        document.querySelectorAll('#menuGrid > div').forEach(item => {
+            item.style.transition = 'all 0.3s ease';
+        });
+    </script>
+</body>
+</html>
